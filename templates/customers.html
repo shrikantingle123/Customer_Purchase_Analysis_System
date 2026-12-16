@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Customer Analysis</h1>
+
+<form method="GET" action="{{ url_for('customers') }}">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by ID, name or city"
+        value="{{ search }}"
+    >
+
+    <button type="submit">Search</button>
+
+    <a href="{{ url_for('customers') }}">Reset</a>
+</form>
+
+<section class="panel">
+    <h2>Add New Customer</h2>
+
+    <form method="post" action="/add-customer">
+
+        <label>Customer Name</label>
+        <input type="text" name="name"
+               placeholder="Enter customer name" required>
+
+        <br><br>
+
+        <label>City</label>
+        <input type="text" name="city"
+               placeholder="Enter city" required>
+
+        <br><br>
+
+        <button type="submit">Add Customer</button>
+
+    </form>
+</section>
+
+<h2>All Customers</h2>
+
+<a href="{{ url_for('export_customers') }}"
+   class="btn btn-primary">
+    Download Customer Report
+</a>
+
+<div class="table-wrap">
+<table>
+    <tr>
+        <th>Customer ID</th>
+        <th>Name</th>
+        <th>City</th>
+        <th>Orders</th>
+        <th>Total Spending</th>
+        <th>Average Order Value</th>
+        <th>Type</th>
+    </tr>
+
+    {% for c in customers %}
+    <td>
+    <a href="{{ url_for('customer_history',
+        customer_id=c.customer_id) }}">
+        View History
+    </a>
+</td>
+    <tr>
+        <td>{{ c.customer_id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.city }}</td>
+        <td>{{ c.orders }}</td>
+        <td>₹{{ "%.2f"|format(c.spending) }}</td>
+        <td>₹{{ "%.2f"|format(c.average_order_value) }}</td>
+        <td>{{ c.type }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+{% endblock %}

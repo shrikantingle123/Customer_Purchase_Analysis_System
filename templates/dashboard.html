@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="dashboard-toolbar">
+
+    <!-- Date Filter - Left Side -->
+    <form method="GET" action="{{ url_for('dashboard') }}" class="date-filter">
+
+        <label>Start Date:</label>
+        <input type="date" name="start_date" value="{{ start_date }}">
+
+        <label>End Date:</label>
+        <input type="date" name="end_date" value="{{ end_date }}">
+
+        <button type="submit">Apply Filter</button>
+
+        <a href="{{ url_for('dashboard') }}">Reset</a>
+
+    </form>
+
+    <!-- Download Buttons - Right Side -->
+    <div class="report-actions">
+
+        <a href="{{ url_for('export_filtered', start_date=start_date, end_date=end_date) }}"
+           class="btn btn-primary">
+            Download Filtered Report
+        </a>
+
+        <a href="{{ url_for('download_pdf', start_date=start_date, end_date=end_date) }}"
+           class="btn btn-danger">
+            Download PDF Report
+        </a>
+
+    </div>
+
+</div>
+<p class="muted">Overview of customer purchase activity.</p>
+<section class="cards">
+  <div class="card"><span>Total Customers</span><strong>{{ data.total_customers }}</strong></div>
+  <div class="card"><span>Total Orders</span><strong>{{ data.total_orders }}</strong></div>
+  <div class="card"><span>Total Revenue</span><strong>₹{{ "%.2f"|format(data.total_revenue) }}</strong></div>
+  <div class="card"><span>Average Order Value</span><strong>₹{{ "%.2f"|format(data.average_order_value) }}</strong></div>
+  <div class="card"><span>Repeat Customers</span><strong>{{ data.repeat_customers }}</strong></div>
+</section>
+
+<h2>Top Customers by Spending</h2>
+<div class="table-wrap"><table><thead><tr><th>Customer ID</th><th>Name</th><th>Orders</th><th>Total Spending</th><th>Customer Type</th></tr></thead>
+<tbody>{% for c in data.top_customers %}<tr><td>{{ c.customer_id }}</td><td>{{ c.name }}</td><td>{{ c.orders }}</td><td>₹{{ "%.2f"|format(c.spending) }}</td><td>{{ c.type }}</td></tr>{% else %}<tr><td colspan="5">No customer data available.</td></tr>{% endfor %}</tbody></table></div>
+
+
+<div class="charts-grid">
+<div class="panel">
+    <h2>Top Customers by Spending</h2>
+    <img src="{{ url_for('static',
+         filename='customer_spending.png') }}"
+         alt="Customer Spending Chart"
+         style="width:100%; max-width:850px;">
+</div>
+<div class="panel">
+    <h2>Customer Type Distribution</h2>
+    <img src="{{ url_for('static',
+         filename='customer_types.png') }}"
+         alt="Customer Type Chart"
+         style="width:100%; max-width:600px;">
+</div>
+<div class="panel">
+    <h2>Monthly Purchase Trends</h2>
+    <img src="{{ url_for('static',
+         filename='monthly_trends.png') }}"
+         alt="Monthly Purchase Trends"
+         style="width:100%; max-width:850px;">
+</div>
+<div class="panel">
+    <h2>City-wise Purchase Analysis</h2>
+    <img src="{{ url_for('static',
+         filename='city_sales.png') }}"
+         alt="City Sales Chart"
+         style="width:100%; max-width:850px;">
+</div>
+</div>
+{% endblock %}

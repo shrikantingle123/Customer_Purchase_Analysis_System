@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Customer Purchase History</h1>
+
+<h3>{{ customer.name }}</h3>
+
+<p>Customer ID: {{ customer.customer_id }}</p>
+<p>City: {{ customer.city }}</p>
+
+<h2>Purchase Records</h2>
+
+<div class="stats-container">
+
+    <div class="card">
+        <h3>Total Purchases</h3>
+        <h2>{{ total_purchases }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Spending</h3>
+        <h2>₹{{ "%.2f"|format(total_spending) }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Average Spending</h3>
+        <h2>₹{{ "%.2f"|format(average_spending) }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Highest Purchase</h3>
+        <h2>₹{{ "%.2f"|format(highest_purchase) }}</h2>
+    </div>
+
+    <div class="panel">
+    <h2>Purchase Spending Chart</h2>
+
+    <img
+        src="{{ url_for('static', filename=chart_filename) }}"
+        alt="Customer Purchase Chart"
+        style="width:100%; max-width:850px;"
+    >
+</div>
+
+</div>
+
+<table>
+    <tr>
+        <th>Purchase ID</th>
+        <th>Date</th>
+        <th>Amount</th>
+    </tr>
+
+    {% for p in purchases %}
+    <tr>
+        <td>{{ p.purchase_id }}</td>
+        <td>{{ p.date }}</td>
+        <td>₹{{ p.amount }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="3">No purchases found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{{ url_for('customers') }}">Back to Customers</a>
+
+{% endblock %}

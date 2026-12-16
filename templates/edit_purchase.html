@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Edit Purchase</h1>
+
+<div class="panel">
+    <form method="POST">
+
+        <label>Purchase ID</label>
+        <input value="{{ purchase.purchase_id }}" disabled>
+
+        <br><br>
+
+        <label>Customer ID</label>
+        <input value="{{ purchase.customer_id }}" disabled>
+
+        <br><br>
+
+        <label>Date</label>
+        <input type="date" name="date"
+               value="{{ purchase.date }}" required>
+
+        <br><br>
+
+        <label>Amount</label>
+        <input type="number" name="amount"
+               value="{{ purchase.amount }}"
+               min="0.01" step="0.01" required>
+
+        <br><br>
+
+        <button type="submit">Update Purchase</button>
+
+    </form>
+</div>
+
+{% endblock %}
